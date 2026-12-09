@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-home-plugin-hubitat"
-version = "0.1.0a1"
+version = "0.1.0a2"
 description = "Hubitat Elevation as a brand of ovos-PHAL-plugin-home: the devices you give Maker API, with their rooms, in the one home, over the hub's local API and event socket, all in the house. Made for Emkay."
 readme = "README.md"
 license = {text = "Apache-2.0"}

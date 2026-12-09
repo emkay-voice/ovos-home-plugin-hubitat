@@ -1,4 +1,4 @@
-# <img src='icon.png' card_color='#80B830' width='50' height='50' style='vertical-align:bottom'/> ovos-home-plugin-hubitat
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-home-plugin-hubitat/main/icon.png' card_color='#80B830' width='50' height='50' style='vertical-align:bottom'/> ovos-home-plugin-hubitat
 
 [Hubitat Elevation](https://hubitat.com) as one brand of the one home for OpenVoiceOS, [ovos-PHAL-plugin-home](https://github.com/emkay-voice/ovos-PHAL-plugin-home): the lights, outlets, blinds, thermostats, sensors and buttons you give Hubitat's Maker API, with Hubitat's rooms.
 
