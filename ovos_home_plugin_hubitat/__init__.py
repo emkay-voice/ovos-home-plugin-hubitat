@@ -22,6 +22,10 @@ from typing import Any, AsyncIterator, Callable, Optional
 from urllib.parse import parse_qs, quote, urlparse
 
 from ovos_phal_plugin_home import BrandError, BrandHome, Device, HomeBrand, Result, Room
+try:
+    from ovos_phal_plugin_home import Person
+except ImportError:          # a home older than 0.2.9 knows no people
+    Person = None
 from ovos_utils.log import LOG
 
 #: attributes of devices that open the house – such a device is never part of the home
@@ -202,10 +206,21 @@ def _field_cap(field: str) -> str:
     return {"on": "on_off", "open": "contact"}.get(field, field)
 
 
+def person_of(dev: dict):
+    """A presence sensor (a phone, a key fob) is someone home or away – never where."""
+    value = str(attributes(dev).get("presence") or "").lower()
+    home = True if value == "present" else False if value == "not present" else None
+    return Person(str(dev["id"]), dev.get("label") or dev.get("name") or str(dev["id"]), home)
+
+
 def build_home(devices: list[dict]) -> BrandHome:
     rooms: dict[str, Room] = {}
-    out = []
+    out, people = [], []
     for dev in devices or []:
+        if "presence" in attributes(dev):
+            if Person is not None:
+                people.append(person_of(dev))
+            continue
         got = read_device(dev)
         if not got:
             continue
@@ -216,7 +231,10 @@ def build_home(devices: list[dict]) -> BrandHome:
         name = dev.get("label") or dev.get("name") or str(dev["id"])
         out.append(Device(str(dev["id"]), name, kind, caps, device_state(dev, caps),
                           room.lower() if room else None))
-    return BrandHome(list(rooms.values()), out)
+    home = BrandHome(list(rooms.values()), out)
+    if Person is not None:
+        home.people = people
+    return home
 
 
 def command_list(dev: Device, values: dict, transition_ms: Optional[int]) -> list[tuple[str, Optional[str]]]:
@@ -388,6 +406,8 @@ class HubitatBrand(HomeBrand):
     def on_hub_event(self, ev: dict) -> None:
         if ev.get("source") not in (None, "DEVICE"):
             return
+        if ev.get("name") == "presence":
+            return self.home_changed()            # someone came home or left: the home reads its people again
         dev = self._device(str(ev.get("deviceId")))
         if dev is None:          # not given to Maker API
             return

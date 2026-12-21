@@ -190,3 +190,12 @@ def test_events(home):
     push(p, brand, name="lock", value="unlocked", deviceId=3)
     time.sleep(0.2)
     assert bus.last("ovos.home.event").data["device"] == "hubitat:12"
+
+
+def test_presence_sensors_are_people_home_or_away():
+    devices = DEVICES + [
+        {"id": "90", "label": "Mors telefon", "room": "", "attributes": {"presence": "present"}, "commands": []},
+        {"id": "91", "label": "Far", "room": "", "attributes": {"presence": "not present", "battery": 80}, "commands": []}]
+    home = build_home(devices)
+    assert [(p.name, p.home) for p in home.people] == [("Mors telefon", True), ("Far", False)]
+    assert not {"Mors telefon", "Far"} & {d.name for d in home.devices}
