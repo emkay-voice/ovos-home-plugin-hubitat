@@ -28,6 +28,7 @@ If Hub Security is on, the hub won't open its event socket to the brand; it then
 | temperature, humidity, illuminance, CO2, power, energy, battery | readings – a hub set to Fahrenheit is turned into °C |
 | contact, motion, water, smoke | open/closed, movement, leak, smoke – with events |
 | pushed, doubleTapped, held, released | button pressed (the button's number): press, double, long, released |
+| PresenceSensor (a phone, a key fob) | someone home or away – never where; coming home or leaving is an event |
 
 **Never:** locks, garage doors and security keypads – even when given to Maker API. Opening the house by voice is left to Hubitat itself.
 
