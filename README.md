@@ -12,9 +12,38 @@ Made for [Emkay](https://emkay.ai), and works on any OVOS with the home plugin.
 2. Copy one of the **local** links Maker API shows (`http://192.168.1.10/apps/api/12/devices?access_token=…`).
 3. On the control panel's page **Home**, in the form **Connect a brand**: choose Hubitat and paste the link as the address.
 
-The link holds the hub's address, the app and its access token; it is kept in the house, never in `mycroft.conf`. The brand doesn't change Maker API's settings – its one "URL to POST device events to" stays free for something else.
+The link holds the hub's address, the app and its access token; it is then kept in the house, not in `mycroft.conf`. The brand doesn't change Maker API's settings – its one "URL to POST device events to" stays free for something else.
 
 If Hub Security is on, the hub won't open its event socket to the brand; it then asks Maker API every ten seconds instead.
+
+## Without the control panel
+
+The settings are in `~/.config/mycroft/mycroft.conf`, under `PHAL` → `ovos-PHAL-plugin-home` → `brands` → `hubitat`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `maker_api` | not set | One of the local links Maker API shows, with its access token |
+| `enabled` | `true` | The brand itself. `false` turns it off |
+
+For example, a Hubitat hub:
+
+```json
+{
+  "PHAL": {
+    "ovos-PHAL-plugin-home": {
+      "brands": {
+        "hubitat": {
+          "maker_api": "http://192.168.1.10/apps/api/12/devices?access_token=YOUR-TOKEN"
+        }
+      }
+    }
+  }
+}
+```
+
+If `mycroft.conf` already has a `PHAL` part, put this inside it. Restart OpenVoiceOS afterwards.
+
+What is in the file wins over what was filled in on the page.
 
 ## What comes along
 
